@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#09090b" />
+    <script src="/site/home-theme.js?v=20261111-press2"></script>
+    <title>状态 · CocaAPI</title>
+    <meta name="description" content="查看 CocaAPI 网关连通性和公开模型目录" />
+    <meta property="og:title" content="状态 · CocaAPI" />
+    <meta
+      property="og:description"
+      content="查看 CocaAPI 网关连通性和公开模型目录"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="CocaAPI" />
+    <meta
+      property="og:image"
+      content="https://cocaapi.com/site/brand/og-image-1200x630.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="CocaAPI · Model Infrastructure，连接应用与 AI 模型"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="状态 · CocaAPI" />
+    <meta
+      name="twitter:description"
+      content="查看 CocaAPI 网关连通性和公开模型目录"
+    />
+    <meta
+      name="twitter:image"
+      content="https://cocaapi.com/site/brand/og-image-1200x630.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="CocaAPI · Model Infrastructure，连接应用与 AI 模型"
+    />
+    <meta property="og:url" content="https://cocaapi.com/status/" />
+    <link rel="canonical" href="https://cocaapi.com/status/" />
+    <link
+      rel="icon"
+      href="/site/brand/favicon.ico?v=20261111-icon"
+      sizes="32x32"
+    />
+    <link
+      rel="icon"
+      href="/site/brand/favicon.svg?v=20261111-icon"
+      type="image/svg+xml"
+      sizes="any"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/site/brand/apple-touch-icon.png"
+      sizes="180x180"
+    />
+    <link rel="manifest" href="/site/brand/manifest.json" />
+
+    <link
+      rel="preload"
+      href="/site/home-fonts/geist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
+    <link
+      rel="preload"
+      href="/site/home-fonts/urbanist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/site/home.css?v=20261111-drag" />
+    <link rel="stylesheet" href="/site/home-theme.css?v=20261111-press2" />
+
+    <link rel="stylesheet" href="/site/public-pages.css?v=20261111-footer" />
+    <script src="/site/home-copy.js?v=20261111-copy" defer=""></script>
+    <script src="/site/public-copy.js?v=20261111-press2" defer=""></script>
+    <script src="/site/home.js?v=newapi1" defer=""></script>
+    <script type="module" src="/site/status.js?v=newapi1"></script>
+    <noscript
+      ><style>
+        .footer-preferences {
+          display: none !important;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="public-page" data-public-page="status">
+    <div
+      style="
+        position: relative;
+        min-height: 100vh;
+        background: var(--public-page);
+        color: var(--public-text);
+        font-family: &quot;Geist&quot;, system-ui, sans-serif;
+        font-size: 14px;
+        line-height: 22px;
+        overflow-x: clip;
+        display: flex;
+        flex-direction: column;
+      "
+    >
+      <div
+        aria-hidden="true"
+        style="
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 0;
+          height: 520px;
+          background: radial-gradient(
+            ellipse 60% 100% at 50% 0%,
+            rgba(var(--public-blue-rgb), 0.12),
+            transparent 70%
+          );
+          pointer-events: none;
+        "
+      ></div>
+
+      <header
+        style="
+          position: sticky;
+          top: 0;
+          z-index: 10;
+          background: rgba(var(--public-navigation-rgb), 0.72);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          border-bottom: 1px solid var(--public-line-subtle);
+        "
+        class="home-header"
+      >
+        <div
+          style="
+            width: 100%;
+            padding: 0 32px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+          "
+        >
+          <a
+            href="/"
+            aria-label="CocaAPI 首页"
+            style="display: flex; align-items: center; gap: 8px"
+            ><svg
+              aria-hidden="true"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="var(--public-text)"
+              viewBox="0 0 96 96"
+            >
+              <circle
+                cx="48"
+                cy="48"
+                r="34"
+                stroke-width="13"
+                stroke-linecap="round"
+                stroke-dasharray="150 64"
+                transform="rotate(54 48 48)"
+              ></circle>
+              <path
+                d="M48 48 H88"
+                stroke-width="8"
+                stroke-linecap="round"
+              ></path>
+              <circle
+                cx="48"
+                cy="48"
+                r="11"
+                fill="var(--public-text)"
+                stroke="none"
+              ></circle></svg
+            ><span
+              style="
+                font-size: 18px;
+                font-weight: 600;
+                letter-spacing: -0.045em;
+              "
+              >Coca<span
+                style="font-weight: 500; color: var(--public-secondary)"
+                >API</span
+              ></span
+            ></a
+          >
+          <nav
+            class="nav"
+            aria-label="主导航"
+            style="display: flex; gap: 24px"
+            id="home-nav"
+          >
+            <a href="/model-catalog/" data-home-english="Models">模型</a
+            ><a href="/pricing/" data-home-english="Pricing">价格</a
+            ><a href="/docs/" data-home-english="Docs">文档</a
+            ><a
+              href="/status/"
+              aria-current="page"
+              style="color: var(--public-text)"
+              data-home-english="Status"
+              >状态</a
+            >
+          </nav>
+          <div
+            style="margin-left: auto; display: flex; gap: 8px; font-size: 13px"
+            class="home-actions"
+          >
+            <a
+              class="pill pill-d"
+              href="/sign-in"
+              style="
+                height: 32px;
+                padding: 0 12px;
+                display: inline-flex;
+                align-items: center;
+                border-radius: 6px;
+                border: 1px solid var(--public-border-strong);
+                background: rgba(var(--public-surface-rgb), 0.8);
+                font-weight: 500;
+              "
+              data-home-english="Log in"
+              >登录</a
+            ><a
+              class="pill pill-w"
+              href="/sign-up"
+              style="
+                height: 32px;
+                padding: 0 12px;
+                display: inline-flex;
+                align-items: center;
+                border-radius: 6px;
+                background: var(--public-text);
+                color: var(--public-surface);
+                font-weight: 500;
+              "
+              data-home-english="Sign up"
+              >注册</a
+            ><button
+              id="home-menu-toggle"
+              class="home-control"
+              type="button"
+              aria-label="打开菜单"
+              aria-controls="home-nav"
+              aria-expanded="false"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main
+        style="
+          position: relative;
+          flex: 1;
+          width: 100%;
+          max-width: 960px;
+          margin: 0 auto;
+          padding: 72px 32px 96px;
+          display: flex;
+          flex-direction: column;
+          gap: 40px;
+        "
+      >
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <span
+            style="
+              font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+              font-size: 12px;
+              letter-spacing: 0.2em;
+              color: var(--public-blue-soft);
+            "
+            data-home-english="STATUS"
+            >状态</span
+          >
+          <h1
+            class="pg-h"
+            style="
+              margin: 0;
+              font-family: &quot;Urbanist&quot;, &quot;Geist&quot;, sans-serif;
+              font-size: 48px;
+              line-height: 52px;
+              font-weight: 700;
+              letter-spacing: -0.035em;
+            "
+            data-home-english="Service status"
+          >
+            服务状态
+          </h1>
+        </div>
+
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 24px;
+            border: 1px solid var(--public-blue-border);
+            border-radius: 12px;
+            background: rgba(var(--public-blue-rgb), 0.08);
+          "
+        >
+          <span
+            class="ping"
+            style="
+              width: 10px;
+              height: 10px;
+              border-radius: 999px;
+              background: var(--public-blue);
+            "
+          ></span>
+          <span
+            style="font-size: 18px; font-weight: 500"
+            id="service-status"
+            data-home-english="Checking service status…"
+            >正在检查服务状态…</span
+          >
+          <span
+            style="
+              margin-left: auto;
+              font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+              font-size: 12px;
+              color: var(--public-secondary);
+            "
+            id="service-checked"
+          ></span>
+        </div>
+
+        <section style="display: flex; flex-direction: column; gap: 12px">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: baseline;
+            "
+          >
+            <h2
+              style="
+                margin: 0;
+                font-size: 20px;
+                font-weight: 500;
+                letter-spacing: -0.02em;
+              "
+              data-home-english="Model channels"
+            >
+              模型服务
+            </h2>
+            <span
+              style="font-size: 12px; color: var(--public-muted)"
+              data-home-english="Public model catalog"
+              >公开模型目录</span
+            >
+          </div>
+          <div
+            style="
+              border: 1px solid var(--public-border);
+              border-radius: 12px;
+              background: rgba(var(--public-surface-rgb), 0.85);
+            "
+            id="service-models"
+          ></div>
+          <p
+            style="margin: 0; font-size: 12px; color: var(--public-muted)"
+            data-home-english="Historical uptime and per-channel checks are not published. Catalog availability does not guarantee upstream availability."
+          >
+            目前未公开历史可用率和各通道监测数据。模型已上架不代表其上游当前一定可用。
+          </p>
+        </section>
+
+        <section style="display: flex; flex-direction: column; gap: 12px">
+          <h2
+            style="
+              margin: 0;
+              font-size: 20px;
+              font-weight: 500;
+              letter-spacing: -0.02em;
+            "
+            data-home-english="Platform"
+          >
+            平台服务
+          </h2>
+          <div
+            style="
+              border: 1px solid var(--public-border);
+              border-radius: 12px;
+              background: rgba(var(--public-surface-rgb), 0.85);
+            "
+          >
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                padding: 14px 20px;
+                border-bottom: 1px solid var(--public-line-subtle);
+              "
+            >
+              <span data-home-english="API gateway">API 网关</span
+              ><span
+                style="
+                  margin-left: auto;
+                  font-size: 12px;
+                  color: var(--public-muted);
+                "
+                class="service-detail-status"
+                id="gateway-status"
+                data-home-english="Not independently monitored"
+                >未单独监测</span
+              >
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                padding: 14px 20px;
+                border-bottom: 1px solid var(--public-line-subtle);
+              "
+            >
+              <span data-home-english="Console &amp; billing">控制台与计费</span
+              ><span
+                style="
+                  margin-left: auto;
+                  font-size: 12px;
+                  color: var(--public-muted);
+                "
+                class="service-detail-status"
+                data-home-english="Not independently monitored"
+                >未单独监测</span
+              >
+            </div>
+            <div style="display: flex; align-items: center; padding: 14px 20px">
+              <span data-home-english="Top-ups &amp; payments">充值与支付</span
+              ><span
+                style="
+                  margin-left: auto;
+                  font-size: 12px;
+                  color: var(--public-muted);
+                "
+                class="service-detail-status"
+                data-home-english="Not independently monitored"
+                >未单独监测</span
+              >
+            </div>
+          </div>
+        </section>
+
+        <section style="display: flex; flex-direction: column; gap: 12px">
+          <h2
+            style="
+              margin: 0;
+              font-size: 20px;
+              font-weight: 500;
+              letter-spacing: -0.02em;
+            "
+            data-home-english="Incident history"
+          >
+            事件历史
+          </h2>
+          <div
+            style="
+              padding: 32px 20px;
+              border: 1px dashed var(--public-border-strong);
+              border-radius: 12px;
+              text-align: center;
+              color: var(--public-secondary);
+            "
+            data-home-english="No public incident feed is configured. This does not mean that no incidents have occurred."
+          >
+            暂未提供公开事件记录，这不代表历史上未发生过故障。
+          </div>
+        </section>
+      </main>
+
+      <footer
+        class="foot"
+        style="
+          position: relative;
+          z-index: 1;
+          border-top: 1px solid var(--public-line-subtle);
+          background: rgba(var(--public-navigation-rgb), 0.8);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+        "
+      >
+        <div
+          style="
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 56px 32px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 40px 32px;
+            font-size: 13px;
+            line-height: 20px;
+          "
+          class="home-responsive-grid"
+        >
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 14px;
+              max-width: 260px;
+            "
+          >
+            <span style="display: flex; align-items: center; gap: 8px"
+              ><svg
+                aria-hidden="true"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="var(--public-text)"
+                viewBox="0 0 96 96"
+              >
+                <circle
+                  cx="48"
+                  cy="48"
+                  r="34"
+                  stroke-width="13"
+                  stroke-linecap="round"
+                  stroke-dasharray="150 64"
+                  transform="rotate(54 48 48)"
+                ></circle>
+                <path
+                  d="M48 48 H88"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                ></path>
+                <circle
+                  cx="48"
+                  cy="48"
+                  r="11"
+                  fill="var(--public-text)"
+                  stroke="none"
+                ></circle></svg
+              ><span
+                style="
+                  font-size: 16px;
+                  font-weight: 600;
+                  letter-spacing: -0.045em;
+                  color: var(--public-text);
+                "
+                >Coca<span
+                  style="font-weight: 500; color: var(--public-secondary)"
+                  >API</span
+                ></span
+              ></span
+            >
+            <span
+              style="color: var(--public-muted)"
+              data-home-english="Official models, one API. Reliable access, fast responses and clear usage pricing."
+              >官方模型，统一接入。稳定快速，按量实惠。</span
+            >
+            <a
+              id="status"
+              href="/status/"
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--public-blue-soft);
+                font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+                font-size: 11px;
+                letter-spacing: 0.04em;
+              "
+              data-home-english="SERVICE STATUS"
+              ><span
+                class="ping"
+                style="
+                  width: 7px;
+                  height: 7px;
+                  border-radius: 999px;
+                  background: var(--public-blue);
+                "
+              ></span
+              >服务状态</a
+            >
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span
+              style="
+                color: var(--public-text);
+                font-weight: 500;
+                margin-bottom: 6px;
+              "
+              data-home-english="Product"
+              >产品</span
+            ><a href="/#models" data-home-english="Models">模型</a
+            ><a href="/pricing/" data-home-english="Pricing">价格</a
+            ><a href="/status/" data-home-english="Status">状态</a
+            ><a href="/dashboard" data-home-english="Console">控制台</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span
+              style="
+                color: var(--public-text);
+                font-weight: 500;
+                margin-bottom: 6px;
+              "
+              data-home-english="Developers"
+              >开发者</span
+            ><a href="/#quickstart" data-home-english="Quick start">快速开始</a
+            ><a href="/docs/" data-home-english="API reference">API 文档</a
+            ><a href="/docs/" data-home-english="Examples">代码示例</a
+            ><a href="/docs/" data-home-english="Tool setup guides"
+              >工具接入指南</a
+            >
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span
+              style="
+                color: var(--public-text);
+                font-weight: 500;
+                margin-bottom: 6px;
+              "
+              data-home-english="Support"
+              >支持</span
+            ><a href="/#faq" data-home-english="FAQ">常见问题</a
+            ><a href="/docs/" data-home-english="Support center">帮助中心</a
+            ><a href="/profile" data-home-english="Account settings"
+              >账户设置</a
+            ><a href="/usage-logs" data-home-english="Usage records"
+              >用量记录</a
+            >
+          </div>
+        </div>
+        <div
+          style="
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 56px 32px 32px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--public-muted);
+          "
+        >
+          <span
+            data-home-english="© [YEAR] CocaAPI. Model names are trademarks of their respective owners."
+            >© 2026 CocaAPI。模型名称及商标归其各自所有者所有。</span
+          >
+          <div class="footer-preferences">
+            <div
+              role="group"
+              aria-label="语言"
+              style="
+                display: flex;
+                gap: 2px;
+                padding: 2px;
+                border: 1px solid var(--public-line);
+                border-radius: 999px;
+              "
+            >
+              <button
+                type="button"
+                data-home-language="zh"
+                aria-pressed="true"
+                class="footer-language"
+              >
+                中</button
+              ><button
+                type="button"
+                data-home-language="en"
+                aria-pressed="false"
+                class="footer-language"
+              >
+                EN
+              </button>
+            </div>
+            <button
+              id="home-theme"
+              class="home-control"
+              type="button"
+              aria-label="切换到浅色模式"
+            >
+              <svg
+                class="home-theme-sun"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path
+                  stroke-linecap="round"
+                  d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+                ></path></svg
+              ><svg
+                class="home-theme-moon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <span id="copy-status" role="status" aria-live="polite"></span>
+  </body>
+</html>

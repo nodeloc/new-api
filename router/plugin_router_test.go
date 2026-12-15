@@ -19,6 +19,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"testing"
+	"testing/fstest"
 	"testing/iotest"
 	"time"
 
@@ -1265,6 +1266,51 @@ func TestWebFallbackDoesNotCacheMissingAPIOrAssets(t *testing.T) {
 	assert.Equal(t, http.StatusOK, page.Code)
 	assert.Equal(t, "dashboard", page.Body.String())
 	assert.Equal(t, "no-cache", page.Header().Get("Cache-Control"))
+}
+
+func TestWebRouterServesSitePagesBeforeDashboard(t *testing.T) {
+	outer := gin.New()
+	site := fstest.MapFS{
+		"index.html":         {Data: []byte("home")},
+		"pricing/index.html": {Data: []byte("pricing")},
+		"site/home.js":       {Data: []byte("script")},
+	}
+	SetWebRouter(outer, WebAssets{IndexPage: []byte("dashboard"), SiteFS: site}, func(c *gin.Context) { c.Next() })
+
+	pages := []struct {
+		path         string
+		body         string
+		cacheControl string
+	}{
+		{"/", "home", "no-cache"},
+		{"/pricing/", "pricing", "no-cache"},
+		{"/site/home.js", "script", "public, max-age=86400"},
+		{"/site/", "dashboard", "no-cache"},
+		{"/keys", "dashboard", "no-cache"},
+	}
+	for _, page := range pages {
+		t.Run(page.path, func(t *testing.T) {
+			response := performPluginRequest(outer, http.MethodGet, page.path)
+			assert.Equal(t, http.StatusOK, response.Code)
+			assert.Equal(t, page.body, response.Body.String())
+			assert.Equal(t, page.cacheControl, response.Header().Get("Cache-Control"))
+		})
+	}
+
+	redirects := map[string]string{
+		"/pricing":             "pricing/",
+		"/account/keys/abc":    "/keys",
+		"/account/login/":      "/sign-in",
+		"/account/unknown/abc": "/dashboard",
+		"/ui/settings":         "/dashboard",
+	}
+	for path, location := range redirects {
+		t.Run(path, func(t *testing.T) {
+			response := performPluginRequest(outer, http.MethodGet, path)
+			assert.Contains(t, []int{http.StatusFound, http.StatusMovedPermanently}, response.Code)
+			assert.Equal(t, location, response.Header().Get("Location"))
+		})
+	}
 }
 
 func TestSecurityRoutesDisableCachingBeforeAuthentication(t *testing.T) {

@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#09090b" />
+    <script src="/site/home-theme.js?v=20261111-press2"></script>
+    <title>模型目录 · CocaAPI</title>
+    <meta
+      name="description"
+      content="查看 CocaAPI 的公开模型、上下文长度、能力和调用价格"
+    />
+    <meta property="og:title" content="模型目录 · CocaAPI" />
+    <meta
+      property="og:description"
+      content="查看 CocaAPI 的公开模型、上下文长度、能力和调用价格"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="CocaAPI" />
+    <meta
+      property="og:image"
+      content="https://cocaapi.com/site/brand/og-image-1200x630.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="CocaAPI · Model Infrastructure，连接应用与 AI 模型"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="模型目录 · CocaAPI" />
+    <meta
+      name="twitter:description"
+      content="查看 CocaAPI 的公开模型、上下文长度、能力和调用价格"
+    />
+    <meta
+      name="twitter:image"
+      content="https://cocaapi.com/site/brand/og-image-1200x630.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="CocaAPI · Model Infrastructure，连接应用与 AI 模型"
+    />
+    <meta property="og:url" content="https://cocaapi.com/model-catalog/" />
+    <link rel="canonical" href="https://cocaapi.com/model-catalog/" />
+    <link
+      rel="icon"
+      href="/site/brand/favicon.ico?v=20261111-icon"
+      sizes="32x32"
+    />
+    <link
+      rel="icon"
+      href="/site/brand/favicon.svg?v=20261111-icon"
+      type="image/svg+xml"
+      sizes="any"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/site/brand/apple-touch-icon.png"
+      sizes="180x180"
+    />
+    <link rel="manifest" href="/site/brand/manifest.json" />
+
+    <link
+      rel="preload"
+      href="/site/home-fonts/geist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
+    <link
+      rel="preload"
+      href="/site/home-fonts/urbanist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/site/home.css?v=20261111-drag" />
+    <link rel="stylesheet" href="/site/home-theme.css?v=20261111-press2" />
+
+    <link rel="stylesheet" href="/site/public-pages.css?v=20261112-catalog2" />
+    <script src="/site/home-copy.js?v=20261111-copy" defer=""></script>
+    <script src="/site/public-copy.js?v=20261111-press2" defer=""></script>
+    <script src="/site/home.js?v=newapi1" defer=""></script>
+    <script type="module" src="/site/catalog.js?v=newapi1"></script>
+    <noscript
+      ><style>
+        .footer-preferences {
+          display: none !important;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="public-page" data-public-page="models">
+    <div
+      style="
+        position: relative;
+        min-height: 100vh;
+        background: var(--public-page);
+        color: var(--public-text);
+        font-family: &quot;Geist&quot;, system-ui, sans-serif;
+        font-size: 14px;
+        line-height: 22px;
+        overflow-x: clip;
+        display: flex;
+        flex-direction: column;
+      "
+    >
+      <div
+        aria-hidden="true"
+        style="
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 0;
+          height: 520px;
+          background: radial-gradient(
+              ellipse 60% 100% at 50% 0%,
+              rgba(var(--public-glow-rgb), 0.16),
+              transparent 70%
+            ),
+            radial-gradient(
+              ellipse 40% 80% at 85% 0%,
+              rgba(var(--public-cloud-rgb), 0.2),
+              transparent 70%
+            );
+          pointer-events: none;
+        "
+      ></div>
+
+      <header
+        style="
+          position: sticky;
+          top: 0;
+          z-index: 10;
+          background: rgba(var(--public-navigation-rgb), 0.72);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          border-bottom: 1px solid var(--public-line-subtle);
+        "
+        class="home-header"
+      >
+        <div
+          style="
+            width: 100%;
+            padding: 0 32px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+          "
+        >
+          <a
+            href="/"
+            aria-label="CocaAPI 首页"
+            style="display: flex; align-items: center; gap: 8px"
+            ><svg
+              aria-hidden="true"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="var(--public-text)"
+              viewBox="0 0 96 96"
+            >
+              <circle
+                cx="48"
+                cy="48"
+                r="34"
+                stroke-width="13"
+                stroke-linecap="round"
+                stroke-dasharray="150 64"
+                transform="rotate(54 48 48)"
+              ></circle>
+              <path
+                d="M48 48 H88"
+                stroke-width="8"
+                stroke-linecap="round"
+              ></path>
+              <circle
+                cx="48"
+                cy="48"
+                r="11"
+                fill="var(--public-text)"
+                stroke="none"
+              ></circle></svg
+            ><span
+              style="
+                font-size: 18px;
+                font-weight: 600;
+                letter-spacing: -0.045em;
+              "
+              >Coca<span
+                style="font-weight: 500; color: var(--public-secondary)"
+                >API</span
+              ></span
+            ></a
+          >
+          <nav
+            class="nav"
+            aria-label="主导航"
+            style="display: flex; gap: 24px"
+            id="home-nav"
+          >
+            <a
+              href="/model-catalog/"
+              aria-current="page"
+              style="color: var(--public-text)"
+              data-home-english="Models"
+              >模型</a
+            ><a href="/pricing/" data-home-english="Pricing">价格</a
+            ><a href="/docs/" data-home-english="Docs">文档</a
+            ><a href="/status/" data-home-english="Status">状态</a>
+          </nav>
+          <div
+            style="margin-left: auto; display: flex; gap: 8px; font-size: 13px"
+            class="home-actions"
+          >
+            <a
+              class="pill pill-d"
+              href="/sign-in"
+              style="
+                height: 32px;
+                padding: 0 12px;
+                display: inline-flex;
+                align-items: center;
+                border-radius: 6px;
+                border: 1px solid var(--public-border-strong);
+                background: rgba(var(--public-surface-rgb), 0.8);
+                font-weight: 500;
+              "
+              data-home-english="Log in"
+              >登录</a
+            ><a
+              class="pill pill-w"
+              href="/sign-up"
+              style="
+                height: 32px;
+                padding: 0 12px;
+                display: inline-flex;
+                align-items: center;
+                border-radius: 6px;
+                background: var(--public-text);
+                color: var(--public-surface);
+                font-weight: 500;
+              "
+              data-home-english="Sign up"
+              >注册</a
+            ><button
+              id="home-menu-toggle"
+              class="home-control"
+              type="button"
+              aria-label="打开菜单"
+              aria-controls="home-nav"
+              aria-expanded="false"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main
+        style="
+          position: relative;
+          flex: 1;
+          width: 100%;
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 72px 32px 96px;
+        "
+        id="catalog-overview"
+      >
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 40px;
+          "
+        >
+          <span
+            style="
+              font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+              font-size: 12px;
+              letter-spacing: 0.2em;
+              color: var(--public-purple);
+            "
+            data-home-english="MODELS"
+            >模型</span
+          >
+          <h1
+            class="pg-h"
+            style="
+              margin: 0;
+              font-family: &quot;Urbanist&quot;, &quot;Geist&quot;, sans-serif;
+              font-size: 56px;
+              line-height: 58px;
+              font-weight: 700;
+              letter-spacing: -0.035em;
+            "
+            data-home-english="Every model, one key"
+          >
+            多种模型，一个密钥
+          </h1>
+          <p
+            style="
+              margin: 0;
+              max-width: 560px;
+              font-size: 16px;
+              line-height: 26px;
+              color: var(--public-secondary);
+            "
+            data-home-english="Call any model below by its ID. Prices are per 1M tokens and billed from your balance."
+          >
+            使用模型 ID 发起调用。价格以每百万 Token 计，费用从账户余额中结算。
+          </p>
+        </div>
+
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+          "
+        >
+          <input
+            type="search"
+            aria-label="搜索模型"
+            placeholder="搜索模型…"
+            style="
+              flex: 1 1 260px;
+              max-width: 360px;
+              height: 40px;
+              padding: 0 14px;
+              border: 1px solid var(--public-border-strong);
+              border-radius: 8px;
+              background: rgba(var(--public-surface-rgb), 0.8);
+              color: var(--public-text);
+              font-family: inherit;
+              font-size: 14px;
+            "
+            id="catalog-search"
+          />
+          <div
+            role="group"
+            aria-label="Filter by provider"
+            style="display: flex; flex-wrap: wrap; gap: 6px"
+            id="catalog-providers"
+          ></div>
+          <span
+            style="
+              margin-left: auto;
+              font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+              font-size: 12px;
+              color: var(--public-muted);
+            "
+            id="catalog-result-count"
+          ></span>
+          <label class="catalog-sort-label"
+            ><span class="home-visually-hidden" data-home-english="Sort models"
+              >模型排序</span
+            ><select id="catalog-sort" aria-label="模型排序">
+              <option value="name" data-home-english="Name">名称</option>
+              <option value="input" data-home-english="Input price">
+                输入价格
+              </option>
+              <option value="output" data-home-english="Output price">
+                输出价格
+              </option>
+              <option value="context" data-home-english="Context window">
+                上下文窗口
+              </option>
+            </select></label
+          >
+        </div>
+
+        <div
+          style="
+            border: 1px solid var(--public-border);
+            border-radius: 12px;
+            background: rgba(var(--public-surface-rgb), 0.85);
+            overflow: hidden;
+          "
+        >
+          <table
+            style="width: 100%; border-collapse: collapse"
+            class="catalog-table"
+          >
+            <thead>
+              <tr
+                style="
+                  text-align: left;
+                  font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+                  font-size: 11px;
+                  letter-spacing: 0.06em;
+                  color: var(--public-muted);
+                "
+              >
+                <th
+                  style="
+                    padding: 14px 12px;
+                    font-weight: 500;
+                    border-bottom: 1px solid var(--public-line);
+                  "
+                  data-home-english="MODEL ID"
+                >
+                  模型 ID
+                </th>
+                <th
+                  style="
+                    padding: 14px 12px;
+                    font-weight: 500;
+                    border-bottom: 1px solid var(--public-line);
+                  "
+                  data-home-english="PROVIDER"
+                >
+                  厂商
+                </th>
+                <th
+                  style="
+                    padding: 14px 12px;
+                    font-weight: 500;
+                    border-bottom: 1px solid var(--public-line);
+                  "
+                  data-home-english="TYPE"
+                >
+                  类型
+                </th>
+                <th
+                  style="
+                    padding: 14px 12px;
+                    font-weight: 500;
+                    border-bottom: 1px solid var(--public-line);
+                  "
+                  data-home-english="CONTEXT"
+                >
+                  上下文
+                </th>
+                <th
+                  style="
+                    padding: 14px 12px;
+                    font-weight: 500;
+                    border-bottom: 1px solid var(--public-line);
+                    text-align: right;
+                  "
+                  data-home-english="INPUT / 1M"
+                >
+                  输入 / 百万
+                </th>
+                <th
+                  style="
+                    padding: 14px 12px;
+                    font-weight: 500;
+                    border-bottom: 1px solid var(--public-line);
+                    text-align: right;
+                  "
+                  data-home-english="CACHED INPUT"
+                >
+                  缓存输入
+                </th>
+                <th
+                  style="
+                    padding: 14px 12px;
+                    font-weight: 500;
+                    border-bottom: 1px solid var(--public-line);
+                    text-align: right;
+                  "
+                  data-home-english="OUTPUT / 1M"
+                >
+                  输出 / 百万
+                </th>
+                <th
+                  style="
+                    padding: 14px 12px;
+                    font-weight: 500;
+                    border-bottom: 1px solid var(--public-line);
+                  "
+                >
+                  <span
+                    style="
+                      position: absolute;
+                      width: 1px;
+                      height: 1px;
+                      overflow: hidden;
+                    "
+                    data-home-english="Copy"
+                    >复制</span
+                  >
+                </th>
+              </tr>
+            </thead>
+            <tbody id="catalog-list"></tbody>
+          </table>
+        </div>
+        <p
+          style="margin: 16px 0 0; font-size: 13px; color: var(--public-muted)"
+          data-home-english="Cached input is the lower price charged when a prompt hits the cache. Missing a model?"
+        >
+          模型返回有效缓存用量时，按对应的缓存输入价格结算。需要其它模型？
+          <a
+            href="/docs/"
+            style="text-decoration: underline; text-underline-offset: 3px"
+            data-home-english="Tell us"
+            >查看接入文档</a
+          >.
+        </p>
+        <nav
+          id="catalog-pagination"
+          class="catalog-pagination"
+          aria-label="模型分页"
+        ></nav>
+        <p id="catalog-state" role="status" class="public-state"></p>
+      </main>
+      <main
+        style="
+          position: relative;
+          flex: 1;
+          width: 100%;
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 40px 32px 96px;
+        "
+        id="catalog-detail"
+        hidden=""
+      >
+        <nav
+          class="crumb"
+          aria-label="当前位置"
+          style="
+            display: flex;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--public-muted);
+            margin-bottom: 28px;
+          "
+        >
+          <a href="/model-catalog/" data-home-english="Models">模型</a
+          ><span>/</span
+          ><a href="/model-catalog/"
+            ><span data-model-field="provider"></span></a
+          ><span>/</span
+          ><span style="color: var(--public-text)"
+            ><span data-model-field="id"></span
+          ></span>
+        </nav>
+
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 32px;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 14px;
+              max-width: 720px;
+            "
+          >
+            <div style="display: flex; align-items: center; gap: 14px">
+              <span
+                aria-hidden="true"
+                style="
+                  width: 52px;
+                  height: 52px;
+                  border-radius: 12px;
+                  border: 1px solid var(--public-border-strong);
+                  background: var(--public-raised);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  font-family: &quot;Urbanist&quot;, sans-serif;
+                  font-size: 24px;
+                  font-weight: 700;
+                "
+                ><span data-model-field="provider_mark"></span
+              ></span>
+              <div style="display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 13px; color: var(--public-secondary)"
+                  ><span data-model-field="provider"></span
+                ></span>
+                <h1
+                  class="pg-h"
+                  style="
+                    margin: 0;
+                    font-family: &quot;Urbanist&quot;, &quot;Geist&quot;,
+                      sans-serif;
+                    font-size: 44px;
+                    line-height: 48px;
+                    font-weight: 700;
+                    letter-spacing: -0.03em;
+                  "
+                >
+                  <span data-model-field="display_name"></span>
+                </h1>
+              </div>
+            </div>
+            <div
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px;
+              "
+            >
+              <button
+                class="pill pill-d"
+                type="button"
+                aria-label="复制模型 ID"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 8px;
+                  height: 30px;
+                  padding: 0 10px;
+                  border: 1px solid var(--public-border-strong);
+                  border-radius: 6px;
+                  background: var(--public-code);
+                  color: var(--public-text);
+                  font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+                  font-size: 13px;
+                  cursor: pointer;
+                "
+                data-copy-model=""
+              >
+                <span data-model-field="id"></span
+                ><svg
+                  aria-hidden="true"
+                  width="13"
+                  height="13"
+                  fill="none"
+                  stroke="var(--public-muted)"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                  <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
+                </svg>
+              </button>
+              <span
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 6px;
+                  height: 30px;
+                  padding: 0 10px;
+                  border-radius: 999px;
+                  background: rgba(var(--public-blue-rgb), 0.1);
+                  font-size: 12px;
+                  color: var(--public-blue-soft);
+                "
+                data-home-english="Available"
+                ><span
+                  style="
+                    width: 7px;
+                    height: 7px;
+                    border-radius: 999px;
+                    background: var(--public-blue);
+                  "
+                ></span
+                >可用</span
+              >
+              <span
+                style="
+                  height: 30px;
+                  padding: 0 10px;
+                  display: inline-flex;
+                  align-items: center;
+                  border: 1px solid var(--public-border);
+                  border-radius: 999px;
+                  font-size: 12px;
+                  color: var(--public-secondary);
+                "
+                ><span data-model-field="mode"></span
+              ></span>
+            </div>
+            <p
+              style="
+                margin: 0;
+                font-size: 16px;
+                line-height: 26px;
+                color: var(--public-secondary);
+              "
+              data-model-field="description"
+            ></p>
+          </div>
+          <div style="display: flex; gap: 10px">
+            <a
+              class="pill pill-w"
+              href="/keys"
+              style="
+                height: 40px;
+                padding: 0 18px;
+                display: inline-flex;
+                align-items: center;
+                border-radius: 999px;
+                background: var(--public-text);
+                color: var(--public-surface);
+                font-weight: 500;
+              "
+              data-home-english="Get API key"
+              >获取 API 密钥</a
+            >
+            <a
+              class="pill pill-d"
+              href="/docs/"
+              style="
+                height: 40px;
+                padding: 0 18px;
+                display: inline-flex;
+                align-items: center;
+                border-radius: 999px;
+                border: 1px solid var(--public-border);
+                background: var(--public-raised);
+                font-weight: 500;
+              "
+              data-home-english="Docs"
+              >文档</a
+            >
+          </div>
+        </div>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1px;
+            background: var(--public-line);
+            border: 1px solid var(--public-line);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 40px;
+          "
+        >
+          <div
+            style="
+              padding: 20px;
+              background: var(--public-surface-soft);
+              display: flex;
+              flex-direction: column;
+              gap: 4px;
+            "
+          >
+            <span
+              style="font-size: 12px; color: var(--public-muted)"
+              data-home-english="Context window"
+              >上下文窗口</span
+            ><span
+              style="
+                font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+                font-size: 20px;
+              "
+              data-model-field="context_window"
+            ></span>
+          </div>
+          <div
+            style="
+              padding: 20px;
+              background: var(--public-surface-soft);
+              display: flex;
+              flex-direction: column;
+              gap: 4px;
+            "
+          >
+            <span
+              style="font-size: 12px; color: var(--public-muted)"
+              data-home-english="Max output"
+              >最大输出</span
+            ><span
+              style="
+                font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+                font-size: 20px;
+              "
+              data-model-field="max_output_tokens"
+            ></span>
+          </div>
+          <div
+            style="
+              padding: 20px;
+              background: var(--public-surface-soft);
+              display: flex;
+              flex-direction: column;
+              gap: 4px;
+            "
+          >
+            <span
+              style="font-size: 12px; color: var(--public-muted)"
+              data-home-english="Input / 1M tokens"
+              >输入 / 百万 Token</span
+            ><span
+              style="
+                font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+                font-size: 20px;
+              "
+              data-model-field="input"
+            ></span>
+          </div>
+          <div
+            style="
+              padding: 20px;
+              background: var(--public-accent-surface);
+              display: flex;
+              flex-direction: column;
+              gap: 4px;
+            "
+          >
+            <span
+              style="font-size: 12px; color: var(--public-purple)"
+              data-home-english="Cached input / 1M"
+              >缓存输入 / 百万</span
+            ><span
+              style="
+                font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+                font-size: 20px;
+                color: var(--public-purple);
+              "
+              data-model-field="cache_read"
+            ></span>
+          </div>
+          <div
+            style="
+              padding: 20px;
+              background: var(--public-surface-soft);
+              display: flex;
+              flex-direction: column;
+              gap: 4px;
+            "
+          >
+            <span
+              style="font-size: 12px; color: var(--public-muted)"
+              data-home-english="Output / 1M tokens"
+              >输出 / 百万 Token</span
+            ><span
+              style="
+                font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+                font-size: 20px;
+              "
+              data-model-field="output"
+            ></span>
+          </div>
+        </div>
+
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: flex-start;
+          "
+        >
+          <div
+            style="
+              flex: 999 1 560px;
+              min-width: 0;
+              display: flex;
+              flex-direction: column;
+              gap: 24px;
+            "
+          >
+            <div
+              role="tablist"
+              aria-label="模型详情栏目"
+              style="
+                display: flex;
+                gap: 4px;
+                border-bottom: 1px solid var(--public-line);
+              "
+            >
+              <button
+                type="button"
+                role="tab"
+                class="detail-tab"
+                data-detail-tab="overview"
+                data-home-english="Overview"
+              >
+                概览</button
+              ><button
+                type="button"
+                role="tab"
+                class="detail-tab"
+                data-detail-tab="api"
+              >
+                API</button
+              ><button
+                type="button"
+                role="tab"
+                class="detail-tab"
+                data-detail-tab="channels"
+                data-home-english="Channels"
+              >
+                服务通道</button
+              ><button
+                type="button"
+                role="tab"
+                class="detail-tab"
+                data-detail-tab="usage"
+                data-home-english="Usage"
+              >
+                用量
+              </button>
+            </div>
+
+            <section
+              id="detail-panel-overview"
+              data-detail-panel="overview"
+              role="tabpanel"
+            >
+              <div style="display: flex; flex-direction: column; gap: 32px">
+                <section
+                  style="display: flex; flex-direction: column; gap: 12px"
+                >
+                  <h2
+                    style="
+                      margin: 0;
+                      font-size: 20px;
+                      font-weight: 500;
+                      letter-spacing: -0.02em;
+                    "
+                    data-home-english="Capabilities"
+                  >
+                    模型能力
+                  </h2>
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: repeat(
+                        auto-fit,
+                        minmax(200px, 1fr)
+                      );
+                      gap: 10px;
+                    "
+                    id="detail-capabilities"
+                  ></div>
+                  <p
+                    style="
+                      margin: 0;
+                      font-size: 12px;
+                      color: var(--public-muted);
+                    "
+                    data-home-english="Only capabilities published in the model catalog are listed."
+                  >
+                    此处仅展示模型目录已公开的能力。
+                  </p>
+                </section>
+                <section
+                  style="display: flex; flex-direction: column; gap: 12px"
+                >
+                  <h2
+                    style="
+                      margin: 0;
+                      font-size: 20px;
+                      font-weight: 500;
+                      letter-spacing: -0.02em;
+                    "
+                    data-home-english="Published pricing"
+                  >
+                    公开价格
+                  </h2>
+                  <div
+                    style="
+                      border: 1px solid var(--public-border);
+                      border-radius: 12px;
+                      background: rgba(var(--public-surface-rgb), 0.85);
+                      overflow-x: auto;
+                    "
+                  >
+                    <table
+                      style="
+                        width: 100%;
+                        min-width: 520px;
+                        border-collapse: collapse;
+                        font-size: 13px;
+                      "
+                    >
+                      <thead>
+                        <tr
+                          style="
+                            text-align: left;
+                            font-family: &quot;Geist Mono&quot;, ui-monospace,
+                              monospace;
+                            font-size: 11px;
+                            letter-spacing: 0.06em;
+                            color: var(--public-muted);
+                          "
+                        >
+                          <th
+                            style="
+                              padding: 12px 16px;
+                              font-weight: 500;
+                              border-bottom: 1px solid var(--public-line);
+                            "
+                            data-home-english="RATE"
+                          >
+                            计费标准
+                          </th>
+                          <th
+                            style="
+                              padding: 12px 16px;
+                              font-weight: 500;
+                              border-bottom: 1px solid var(--public-line);
+                              text-align: right;
+                            "
+                            data-home-english="INPUT"
+                          >
+                            输入
+                          </th>
+                          <th
+                            style="
+                              padding: 12px 16px;
+                              font-weight: 500;
+                              border-bottom: 1px solid var(--public-line);
+                              text-align: right;
+                            "
+                            data-home-english="CACHED"
+                          >
+                            缓存输入
+                          </th>
+                          <th
+                            style="
+                              padding: 12px 16px;
+                              font-weight: 500;
+                              border-bottom: 1px solid var(--public-line);
+                              text-align: right;
+                            "
+                            data-home-english="OUTPUT"
+                          >
+                            输出
+                          </th>
+                          <th
+                            data-home-english="Cache creation / 1M"
+                            style="
+                              padding: 14px 16px;
+                              text-align: right;
+                              font-size: 11px;
+                              font-weight: 400;
+                              color: var(--public-muted);
+                            "
+                          >
+                            缓存写入 / 百万
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody
+                        style="
+                          font-family: &quot;Geist Mono&quot;, ui-monospace,
+                            monospace;
+                        "
+                        id="detail-pricing"
+                      ></tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+            </section>
+
+            <section
+              id="detail-panel-api"
+              data-detail-panel="api"
+              role="tabpanel"
+              hidden=""
+            >
+              <div style="display: flex; flex-direction: column; gap: 24px">
+                <section
+                  style="display: flex; flex-direction: column; gap: 12px"
+                >
+                  <h2
+                    style="
+                      margin: 0;
+                      font-size: 20px;
+                      font-weight: 500;
+                      letter-spacing: -0.02em;
+                    "
+                    data-home-english="Call this model"
+                  >
+                    调用这个模型
+                  </h2>
+                  <div
+                    style="
+                      border: 1px solid var(--public-border);
+                      border-radius: 10px;
+                      background: var(--public-code);
+                      overflow: hidden;
+                    "
+                  >
+                    <div
+                      role="tablist"
+                      aria-label="语言"
+                      style="
+                        display: flex;
+                        gap: 2px;
+                        padding: 6px;
+                        border-bottom: 1px solid var(--public-line);
+                      "
+                      id="detail-code-tabs"
+                    >
+                      <button
+                        type="button"
+                        class="detail-code-tab"
+                        data-detail-code="0"
+                      >
+                        Python</button
+                      ><button
+                        type="button"
+                        class="detail-code-tab"
+                        data-detail-code="1"
+                      >
+                        Node.js</button
+                      ><button
+                        type="button"
+                        class="detail-code-tab"
+                        data-detail-code="2"
+                      >
+                        cURL
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      id="detail-copy-code"
+                      class="home-control"
+                      data-home-english="Copy code"
+                    >
+                      复制代码
+                    </button>
+                    <div
+                      style="
+                        padding: 16px 0;
+                        font-family: &quot;Geist Mono&quot;, ui-monospace,
+                          monospace;
+                        font-size: 13px;
+                        line-height: 22px;
+                        overflow-x: auto;
+                      "
+                      id="detail-code-lines"
+                    ></div>
+                  </div>
+                </section>
+                <section
+                  style="display: flex; flex-direction: column; gap: 12px"
+                >
+                  <h2
+                    style="
+                      margin: 0;
+                      font-size: 20px;
+                      font-weight: 500;
+                      letter-spacing: -0.02em;
+                    "
+                    data-home-english="Supported parameters"
+                  >
+                    支持的参数
+                  </h2>
+                  <div
+                    style="
+                      display: flex;
+                      flex-wrap: wrap;
+                      gap: 8px;
+                      font-family: &quot;Geist Mono&quot;, ui-monospace,
+                        monospace;
+                      font-size: 12px;
+                      color: var(--public-secondary);
+                    "
+                    data-home-english="Supported parameters depend on the model and API format. Check the documentation before sending a request."
+                  >
+                    可用参数由模型和接口格式决定，请在调用前查阅接入文档。
+                  </div>
+                </section>
+              </div>
+            </section>
+
+            <section
+              id="detail-panel-channels"
+              data-detail-panel="channels"
+              role="tabpanel"
+              hidden=""
+            >
+              <section style="display: flex; flex-direction: column; gap: 12px">
+                <h2
+                  style="
+                    margin: 0;
+                    font-size: 20px;
+                    font-weight: 500;
+                    letter-spacing: -0.02em;
+                  "
+                  data-home-english="Channels for this model"
+                >
+                  模型服务通道
+                </h2>
+                <p
+                  style="margin: 0; color: var(--public-secondary)"
+                  data-home-english="Channel selection depends on platform configuration. Public latency and uptime metrics are not available."
+                >
+                  平台按配置选择服务通道，目前未公开各通道的延迟与可用率数据。
+                </p>
+                <div
+                  style="
+                    border: 1px solid var(--public-border);
+                    border-radius: 12px;
+                    background: rgba(var(--public-surface-rgb), 0.85);
+                    overflow-x: auto;
+                  "
+                >
+                  <table
+                    style="
+                      width: 100%;
+                      min-width: 560px;
+                      border-collapse: collapse;
+                      font-size: 13px;
+                    "
+                  >
+                    <thead>
+                      <tr
+                        style="
+                          text-align: left;
+                          font-family: &quot;Geist Mono&quot;, ui-monospace,
+                            monospace;
+                          font-size: 11px;
+                          letter-spacing: 0.06em;
+                          color: var(--public-muted);
+                        "
+                      >
+                        <th
+                          style="
+                            padding: 12px 16px;
+                            font-weight: 500;
+                            border-bottom: 1px solid var(--public-line);
+                          "
+                          data-home-english="CHANNEL"
+                        >
+                          通道
+                        </th>
+                        <th
+                          style="
+                            padding: 12px 16px;
+                            font-weight: 500;
+                            border-bottom: 1px solid var(--public-line);
+                          "
+                          data-home-english="ROLE"
+                        >
+                          用途
+                        </th>
+                        <th
+                          style="
+                            padding: 12px 16px;
+                            font-weight: 500;
+                            border-bottom: 1px solid var(--public-line);
+                            text-align: right;
+                          "
+                          data-home-english="LATENCY"
+                        >
+                          延迟
+                        </th>
+                        <th
+                          style="
+                            padding: 12px 16px;
+                            font-weight: 500;
+                            border-bottom: 1px solid var(--public-line);
+                            text-align: right;
+                          "
+                          data-home-english="UPTIME"
+                        >
+                          可用率
+                        </th>
+                        <th
+                          style="
+                            padding: 12px 16px;
+                            font-weight: 500;
+                            border-bottom: 1px solid var(--public-line);
+                          "
+                          data-home-english="STATUS"
+                        >
+                          状态
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody id="detail-channels">
+                      <tr>
+                        <td
+                          colspan="5"
+                          style="padding: 24px; color: var(--public-muted)"
+                          data-home-english="Channel metrics are not published."
+                        >
+                          尚未公开通道监测数据。
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </section>
+
+            <section
+              id="detail-panel-usage"
+              data-detail-panel="usage"
+              role="tabpanel"
+              hidden=""
+            >
+              <section style="display: flex; flex-direction: column; gap: 12px">
+                <h2
+                  style="
+                    margin: 0;
+                    font-size: 20px;
+                    font-weight: 500;
+                    letter-spacing: -0.02em;
+                  "
+                  data-home-english="Usage on CocaAPI"
+                >
+                  平台模型用量
+                </h2>
+                <div
+                  style="
+                    padding: 24px;
+                    border: 1px solid var(--public-border);
+                    border-radius: 12px;
+                    background: rgba(var(--public-surface-rgb), 0.85);
+                    display: flex;
+                    flex-direction: column;
+                    gap: 16px;
+                  "
+                >
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      font-size: 12px;
+                      color: var(--public-muted);
+                    "
+                  >
+                    <span data-home-english="Tokens per day"
+                      >每日 Token 用量</span
+                    ><span data-home-english="Last 30 days">最近 30 天</span>
+                  </div>
+                  <div
+                    style="
+                      height: 160px;
+                      display: flex;
+                      align-items: flex-end;
+                      gap: 4px;
+                      border-bottom: 1px solid var(--public-line);
+                    "
+                    id="detail-usage"
+                    class="public-empty"
+                    data-home-english="Public usage history is not available."
+                  >
+                    尚未提供公开用量历史。
+                  </div>
+                  <p
+                    style="
+                      margin: 0;
+                      font-size: 12px;
+                      color: var(--public-muted);
+                    "
+                    data-home-english="Your own usage is available in your console."
+                  >
+                    你可以在控制台查看自己的调用用量。
+                  </p>
+                </div>
+              </section>
+            </section>
+          </div>
+
+          <aside
+            style="
+              flex: 1 1 280px;
+              max-width: 360px;
+              display: flex;
+              flex-direction: column;
+              gap: 16px;
+            "
+          >
+            <div
+              style="
+                padding: 20px;
+                border: 1px solid var(--public-border);
+                border-radius: 12px;
+                background: rgba(var(--public-surface-rgb), 0.85);
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+              "
+            >
+              <span style="font-weight: 500" data-home-english="Details"
+                >模型信息</span
+              >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 13px;
+                "
+              >
+                <span
+                  style="color: var(--public-muted)"
+                  data-home-english="Provider"
+                  >模型厂商</span
+                ><span><span data-model-field="provider"></span></span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 13px;
+                "
+              >
+                <span
+                  style="color: var(--public-muted)"
+                  data-home-english="Type"
+                  >类型</span
+                ><span><span data-model-field="mode"></span></span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 13px;
+                "
+              >
+                <span
+                  style="color: var(--public-muted)"
+                  data-home-english="Input"
+                  >输入</span
+                ><span data-home-english="Not provided">未提供</span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 13px;
+                "
+              >
+                <span
+                  style="color: var(--public-muted)"
+                  data-home-english="Output"
+                  >输出</span
+                ><span data-home-english="Not provided">未提供</span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 13px;
+                "
+              >
+                <span
+                  style="color: var(--public-muted)"
+                  data-home-english="Knowledge cutoff"
+                  >知识截止时间</span
+                ><span data-home-english="Not provided">未提供</span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 13px;
+                "
+              >
+                <span
+                  style="color: var(--public-muted)"
+                  data-home-english="API formats"
+                  >接口格式</span
+                ><span data-home-english="Not provided">未提供</span>
+              </div>
+            </div>
+            <div
+              style="
+                padding: 20px;
+                border: 1px solid var(--public-purple);
+                border-radius: 12px;
+                background: rgba(var(--public-purple-rgb), 0.06);
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+              "
+            >
+              <span
+                style="
+                  font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+                  font-size: 11px;
+                  letter-spacing: 0.06em;
+                  color: var(--public-purple);
+                "
+                data-home-english="SAVE WITH CACHING"
+                >缓存计费说明</span
+              >
+              <span
+                style="color: var(--public-soft)"
+                data-home-english="Cached-input prices apply only to eligible usage reported by the model."
+                >只有模型返回的有效缓存用量，才按缓存输入价格结算。</span
+              >
+              <a
+                href="/docs/"
+                style="font-size: 13px; color: var(--public-text)"
+                data-home-english="How caching works →"
+                >查看缓存说明</a
+              >
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <span
+                style="font-size: 12px; color: var(--public-muted)"
+                data-home-english="Related models"
+                >相关模型</span
+              >
+            </div>
+            <div id="detail-related"></div>
+          </aside>
+        </div>
+      </main>
+
+      <footer
+        class="foot"
+        style="
+          position: relative;
+          z-index: 1;
+          border-top: 1px solid var(--public-line-subtle);
+          background: rgba(var(--public-navigation-rgb), 0.8);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+        "
+      >
+        <div
+          style="
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 56px 32px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 40px 32px;
+            font-size: 13px;
+            line-height: 20px;
+          "
+          class="home-responsive-grid"
+        >
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 14px;
+              max-width: 260px;
+            "
+          >
+            <span style="display: flex; align-items: center; gap: 8px"
+              ><svg
+                aria-hidden="true"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="var(--public-text)"
+                viewBox="0 0 96 96"
+              >
+                <circle
+                  cx="48"
+                  cy="48"
+                  r="34"
+                  stroke-width="13"
+                  stroke-linecap="round"
+                  stroke-dasharray="150 64"
+                  transform="rotate(54 48 48)"
+                ></circle>
+                <path
+                  d="M48 48 H88"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                ></path>
+                <circle
+                  cx="48"
+                  cy="48"
+                  r="11"
+                  fill="var(--public-text)"
+                  stroke="none"
+                ></circle></svg
+              ><span
+                style="
+                  font-size: 16px;
+                  font-weight: 600;
+                  letter-spacing: -0.045em;
+                  color: var(--public-text);
+                "
+                >Coca<span
+                  style="font-weight: 500; color: var(--public-secondary)"
+                  >API</span
+                ></span
+              ></span
+            >
+            <span
+              style="color: var(--public-muted)"
+              data-home-english="Official models, one API. Reliable access, fast responses and clear usage pricing."
+              >官方模型，统一接入。稳定快速，按量实惠。</span
+            >
+            <a
+              id="status"
+              href="/status/"
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--public-blue-soft);
+                font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+                font-size: 11px;
+                letter-spacing: 0.04em;
+              "
+              data-home-english="SERVICE STATUS"
+              ><span
+                class="ping"
+                style="
+                  width: 7px;
+                  height: 7px;
+                  border-radius: 999px;
+                  background: var(--public-blue);
+                "
+              ></span
+              >服务状态</a
+            >
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span
+              style="
+                color: var(--public-text);
+                font-weight: 500;
+                margin-bottom: 6px;
+              "
+              data-home-english="Product"
+              >产品</span
+            ><a href="/#models" data-home-english="Models">模型</a
+            ><a href="/pricing/" data-home-english="Pricing">价格</a
+            ><a href="/status/" data-home-english="Status">状态</a
+            ><a href="/dashboard" data-home-english="Console">控制台</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span
+              style="
+                color: var(--public-text);
+                font-weight: 500;
+                margin-bottom: 6px;
+              "
+              data-home-english="Developers"
+              >开发者</span
+            ><a href="/#quickstart" data-home-english="Quick start">快速开始</a
+            ><a href="/docs/" data-home-english="API reference">API 文档</a
+            ><a href="/docs/" data-home-english="Examples">代码示例</a
+            ><a href="/docs/" data-home-english="Tool setup guides"
+              >工具接入指南</a
+            >
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span
+              style="
+                color: var(--public-text);
+                font-weight: 500;
+                margin-bottom: 6px;
+              "
+              data-home-english="Support"
+              >支持</span
+            ><a href="/#faq" data-home-english="FAQ">常见问题</a
+            ><a href="/docs/" data-home-english="Support center">帮助中心</a
+            ><a href="/profile" data-home-english="Account settings"
+              >账户设置</a
+            ><a href="/usage-logs" data-home-english="Usage records"
+              >用量记录</a
+            >
+          </div>
+        </div>
+        <div
+          style="
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 56px 32px 32px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--public-muted);
+          "
+        >
+          <span
+            data-home-english="© [YEAR] CocaAPI. Model names are trademarks of their respective owners."
+            >© 2026 CocaAPI。模型名称及商标归其各自所有者所有。</span
+          >
+          <div class="footer-preferences">
+            <div
+              role="group"
+              aria-label="语言"
+              style="
+                display: flex;
+                gap: 2px;
+                padding: 2px;
+                border: 1px solid var(--public-line);
+                border-radius: 999px;
+              "
+            >
+              <button
+                type="button"
+                data-home-language="zh"
+                aria-pressed="true"
+                class="footer-language"
+              >
+                中</button
+              ><button
+                type="button"
+                data-home-language="en"
+                aria-pressed="false"
+                class="footer-language"
+              >
+                EN
+              </button>
+            </div>
+            <button
+              id="home-theme"
+              class="home-control"
+              type="button"
+              aria-label="切换到浅色模式"
+            >
+              <svg
+                class="home-theme-sun"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path
+                  stroke-linecap="round"
+                  d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+                ></path></svg
+              ><svg
+                class="home-theme-moon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <span id="copy-status" role="status" aria-live="polite"></span>
+  </body>
+</html>

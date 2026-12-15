@@ -5,6 +5,7 @@ import (
 	"context"
 	"embed"
 	"errors"
+	"io/fs"
 	"log"
 	"net"
 	"net/http"
@@ -47,6 +48,9 @@ var buildFS embed.FS
 
 //go:embed web/dist/index.html
 var indexPage []byte
+
+//go:embed cocaapi-site
+var siteEmbedFS embed.FS
 
 func main() {
 	if len(os.Args) > 1 && os.Args[1] == "plugin" {
@@ -227,10 +231,17 @@ func main() {
 	InjectUmamiAnalytics()
 	InjectGoogleAnalytics()
 
+	siteFS, err := fs.Sub(siteEmbedFS, "cocaapi-site")
+	if err != nil {
+		common.FatalLog(common.LogText("failed to load site pages: %s", err.Error()))
+		return
+	}
+
 	// 设置路由
 	router.SetRouter(server, router.WebAssets{
 		BuildFS:   buildFS,
 		IndexPage: indexPage,
+		SiteFS:    siteFS,
 	})
 	var port = os.Getenv("PORT")
 	if port == "" {

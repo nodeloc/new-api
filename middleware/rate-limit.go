@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"slices"
 	"strconv"
 
 	"github.com/QuantumNous/new-api/common"
@@ -175,10 +176,10 @@ func rateLimitFactory(maxRequestNum int, duration int64, mark string) func(c *gi
 }
 
 // GlobalWebRateLimit limits dashboard pages and other fallback paths per IP.
-// Files that exist in the frontend build count against a separate static
-// limiter instead, so lazy-loaded chunks and icons do not use up the page
-// budget. The static limiter is disabled by default.
-func GlobalWebRateLimit(frontendFS static.ServeFileSystem) func(c *gin.Context) {
+// Files that exist in any of staticFS (the frontend build, the public site)
+// count against a separate static limiter instead, so lazy-loaded chunks and
+// icons do not use up the page budget. The static limiter is disabled by default.
+func GlobalWebRateLimit(staticFS ...static.ServeFileSystem) func(c *gin.Context) {
 	webLimit := defNext
 	if common.GlobalWebRateLimitEnable {
 		webLimit = rateLimitFactory(common.GlobalWebRateLimitNum, common.GlobalWebRateLimitDuration, "GW")
@@ -188,7 +189,8 @@ func GlobalWebRateLimit(frontendFS static.ServeFileSystem) func(c *gin.Context) 
 		staticLimit = rateLimitFactory(common.GlobalStaticRateLimitNum, common.GlobalStaticRateLimitDuration, "GS")
 	}
 	return func(c *gin.Context) {
-		if frontendFS.Exists("/", c.Request.URL.Path) {
+		urlPath := c.Request.URL.Path
+		if slices.ContainsFunc(staticFS, func(fs static.ServeFileSystem) bool { return fs.Exists("/", urlPath) }) {
 			staticLimit(c)
 			return
 		}

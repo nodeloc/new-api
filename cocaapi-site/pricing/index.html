@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#09090b" />
+    <script src="/site/home-theme.js?v=20261111-press2"></script>
+    <title>价格 · CocaAPI</title>
+    <meta
+      name="description"
+      content="了解 CocaAPI 按量计费、余额和费用结算规则"
+    />
+    <meta property="og:title" content="价格 · CocaAPI" />
+    <meta
+      property="og:description"
+      content="了解 CocaAPI 按量计费、余额和费用结算规则"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="CocaAPI" />
+    <meta
+      property="og:image"
+      content="https://cocaapi.com/site/brand/og-image-1200x630.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="CocaAPI · Model Infrastructure，连接应用与 AI 模型"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="价格 · CocaAPI" />
+    <meta
+      name="twitter:description"
+      content="了解 CocaAPI 按量计费、余额和费用结算规则"
+    />
+    <meta
+      name="twitter:image"
+      content="https://cocaapi.com/site/brand/og-image-1200x630.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="CocaAPI · Model Infrastructure，连接应用与 AI 模型"
+    />
+    <meta property="og:url" content="https://cocaapi.com/pricing/" />
+    <link rel="canonical" href="https://cocaapi.com/pricing/" />
+    <link
+      rel="icon"
+      href="/site/brand/favicon.ico?v=20261111-icon"
+      sizes="32x32"
+    />
+    <link
+      rel="icon"
+      href="/site/brand/favicon.svg?v=20261111-icon"
+      type="image/svg+xml"
+      sizes="any"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/site/brand/apple-touch-icon.png"
+      sizes="180x180"
+    />
+    <link rel="manifest" href="/site/brand/manifest.json" />
+
+    <link
+      rel="preload"
+      href="/site/home-fonts/geist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
+    <link
+      rel="preload"
+      href="/site/home-fonts/urbanist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/site/home.css?v=20261111-drag" />
+    <link rel="stylesheet" href="/site/home-theme.css?v=20261111-press2" />
+
+    <link rel="stylesheet" href="/site/public-pages.css?v=20261111-footer" />
+    <script src="/site/home-copy.js?v=20261111-copy" defer=""></script>
+    <script src="/site/public-copy.js?v=20261111-press2" defer=""></script>
+    <script src="/site/home.js?v=newapi1" defer=""></script>
+    <noscript
+      ><style>
+        .footer-preferences {
+          display: none !important;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="public-page" data-public-page="pricing">
+    <div
+      style="
+        position: relative;
+        min-height: 100vh;
+        background: var(--public-page);
+        color: var(--public-text);
+        font-family: &quot;Geist&quot;, system-ui, sans-serif;
+        font-size: 14px;
+        line-height: 22px;
+        overflow-x: clip;
+        display: flex;
+        flex-direction: column;
+      "
+    >
+      <div
+        aria-hidden="true"
+        style="
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 0;
+          height: 520px;
+          background: radial-gradient(
+              ellipse 60% 100% at 50% 0%,
+              rgba(var(--public-glow-rgb), 0.16),
+              transparent 70%
+            ),
+            radial-gradient(
+              ellipse 40% 80% at 85% 0%,
+              rgba(var(--public-cloud-rgb), 0.2),
+              transparent 70%
+            );
+          pointer-events: none;
+        "
+      ></div>
+
+      <header
+        style="
+          position: sticky;
+          top: 0;
+          z-index: 10;
+          background: rgba(var(--public-navigation-rgb), 0.72);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          border-bottom: 1px solid var(--public-line-subtle);
+        "
+        class="home-header"
+      >
+        <div
+          style="
+            width: 100%;
+            padding: 0 32px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+          "
+        >
+          <a
+            href="/"
+            aria-label="CocaAPI 首页"
+            style="display: flex; align-items: center; gap: 8px"
+            ><svg
+              aria-hidden="true"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="var(--public-text)"
+              viewBox="0 0 96 96"
+            >
+              <circle
+                cx="48"
+                cy="48"
+                r="34"
+                stroke-width="13"
+                stroke-linecap="round"
+                stroke-dasharray="150 64"
+                transform="rotate(54 48 48)"
+              ></circle>
+              <path
+                d="M48 48 H88"
+                stroke-width="8"
+                stroke-linecap="round"
+              ></path>
+              <circle
+                cx="48"
+                cy="48"
+                r="11"
+                fill="var(--public-text)"
+                stroke="none"
+              ></circle></svg
+            ><span
+              style="
+                font-size: 18px;
+                font-weight: 600;
+                letter-spacing: -0.045em;
+              "
+              >Coca<span
+                style="font-weight: 500; color: var(--public-secondary)"
+                >API</span
+              ></span
+            ></a
+          >
+          <nav
+            class="nav"
+            aria-label="主导航"
+            style="display: flex; gap: 24px"
+            id="home-nav"
+          >
+            <a href="/model-catalog/" data-home-english="Models">模型</a
+            ><a
+              href="/pricing/"
+              aria-current="page"
+              style="color: var(--public-text)"
+              data-home-english="Pricing"
+              >价格</a
+            ><a href="/docs/" data-home-english="Docs">文档</a
+            ><a href="/status/" data-home-english="Status">状态</a>
+          </nav>
+          <div
+            style="margin-left: auto; display: flex; gap: 8px; font-size: 13px"
+            class="home-actions"
+          >
+            <a
+              class="pill pill-d"
+              href="/sign-in"
+              style="
+                height: 32px;
+                padding: 0 12px;
+                display: inline-flex;
+                align-items: center;
+                border-radius: 6px;
+                border: 1px solid var(--public-border-strong);
+                background: rgba(var(--public-surface-rgb), 0.8);
+                font-weight: 500;
+              "
+              data-home-english="Log in"
+              >登录</a
+            ><a
+              class="pill pill-w"
+              href="/sign-up"
+              style="
+                height: 32px;
+                padding: 0 12px;
+                display: inline-flex;
+                align-items: center;
+                border-radius: 6px;
+                background: var(--public-text);
+                color: var(--public-surface);
+                font-weight: 500;
+              "
+              data-home-english="Sign up"
+              >注册</a
+            ><button
+              id="home-menu-toggle"
+              class="home-control"
+              type="button"
+              aria-label="打开菜单"
+              aria-controls="home-nav"
+              aria-expanded="false"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main
+        style="
+          position: relative;
+          flex: 1;
+          width: 100%;
+          max-width: 1180px;
+          margin: 0 auto;
+          padding: 72px 32px 96px;
+        "
+      >
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            text-align: center;
+            margin-bottom: 56px;
+          "
+        >
+          <span
+            style="
+              font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+              font-size: 12px;
+              letter-spacing: 0.2em;
+              color: var(--public-purple);
+            "
+            data-home-english="PRICING"
+            >价格</span
+          >
+          <h1
+            class="pg-h"
+            style="
+              margin: 0;
+              font-family: &quot;Urbanist&quot;, &quot;Geist&quot;, sans-serif;
+              font-size: 56px;
+              line-height: 58px;
+              font-weight: 700;
+              letter-spacing: -0.035em;
+            "
+            data-home-english="Pay for tokens."
+          >
+            按实际用量付费
+            <span
+              style="color: var(--public-purple)"
+              data-home-english="Nothing else."
+              >每笔费用清楚可见</span
+            >
+          </h1>
+          <p
+            style="
+              margin: 0;
+              max-width: 540px;
+              font-size: 16px;
+              line-height: 26px;
+              color: var(--public-secondary);
+            "
+            data-home-english="One balance for your available models. Charges follow actual usage and applicable model and group prices."
+          >
+            一份余额，调用已开通的模型。费用按实际用量、模型价格和适用用户组倍率结算。
+          </p>
+        </div>
+
+        <div
+          class="reveal"
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1px;
+            background: var(--public-line);
+            border: 1px solid var(--public-line);
+            border-radius: 12px;
+            overflow: hidden;
+          "
+        >
+          <div
+            style="
+              padding: 32px;
+              background: rgba(var(--public-navigation-rgb), 0.92);
+              display: flex;
+              flex-direction: column;
+              gap: 20px;
+            "
+            data-home-content=""
+          >
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span
+                style="font-size: 16px; font-weight: 500"
+                data-home-english="Get started"
+                >开始使用</span
+              ><span
+                style="color: var(--public-secondary); font-size: 13px"
+                data-home-english="Create an account and explore available models."
+                >注册账户，了解可用模型。</span
+              >
+            </div>
+            <div
+              style="
+                font-size: 36px;
+                line-height: 40px;
+                font-weight: 500;
+                letter-spacing: -0.04em;
+              "
+              data-home-english="Free"
+            >
+              免费<span
+                style="
+                  font-size: 13px;
+                  font-weight: 400;
+                  letter-spacing: 0;
+                  color: var(--public-muted);
+                "
+                data-home-english="account"
+              >
+                注册账户</span
+              >
+            </div>
+            <ul
+              style="
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                font-size: 13px;
+                color: var(--public-secondary);
+              "
+            >
+              <li
+                style="display: flex; gap: 10px"
+                data-home-english="Published model prices"
+              >
+                <span style="color: var(--public-text)">✓</span>查看模型价格
+              </li>
+              <li
+                style="display: flex; gap: 10px"
+                data-home-english="Available models"
+              >
+                <span style="color: var(--public-text)">✓</span>可用模型
+              </li>
+              <li
+                style="display: flex; gap: 10px"
+                data-home-english="Manage API keys"
+              >
+                <span style="color: var(--public-text)">✓</span>管理 API 密钥
+              </li>
+            </ul>
+            <a
+              class="pill pill-d"
+              href="/sign-up"
+              style="
+                margin-top: auto;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 999px;
+                border: 1px solid var(--public-border);
+                background: var(--public-raised);
+                color: var(--public-text);
+                font-weight: 500;
+              "
+              data-home-english="Sign up"
+              >注册</a
+            >
+          </div>
+          <div
+            style="
+              padding: 32px;
+              background: rgba(var(--public-raised-rgb), 0.95);
+              display: flex;
+              flex-direction: column;
+              gap: 20px;
+            "
+            data-home-content=""
+          >
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  font-size: 16px;
+                  font-weight: 500;
+                "
+                data-home-english="Pay as you go"
+                >按量付费<span
+                  style="
+                    padding: 0 8px;
+                    border-radius: 999px;
+                    border: 1px solid var(--public-border-strong);
+                    font-size: 11px;
+                    line-height: 20px;
+                    color: var(--public-secondary);
+                  "
+                  data-home-english="On demand"
+                  >按需使用</span
+                ></span
+              ><span
+                style="color: var(--public-secondary); font-size: 13px"
+                data-home-english="For everyday use and your projects."
+                >适合日常使用和项目接入。</span
+              >
+            </div>
+            <div
+              style="
+                font-size: 36px;
+                line-height: 40px;
+                font-weight: 500;
+                letter-spacing: -0.04em;
+              "
+              data-home-english="Per token"
+            >
+              按量<span
+                style="
+                  font-size: 13px;
+                  font-weight: 400;
+                  letter-spacing: 0;
+                  color: var(--public-muted);
+                "
+                data-home-english="usage"
+              >
+                实际用量</span
+              >
+            </div>
+            <ul
+              style="
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                font-size: 13px;
+                color: var(--public-secondary);
+              "
+            >
+              <li
+                style="display: flex; gap: 10px"
+                data-home-english="Pay for actual usage"
+              >
+                <span style="color: var(--public-text)">✓</span>按实际调用计费
+              </li>
+              <li
+                style="display: flex; gap: 10px"
+                data-home-english="Available models"
+              >
+                <span style="color: var(--public-text)">✓</span>可用模型
+              </li>
+              <li
+                style="display: flex; gap: 10px"
+                data-home-english="Set key budgets"
+              >
+                <span style="color: var(--public-text)">✓</span>设置密钥预算
+              </li>
+              <li
+                style="display: flex; gap: 10px"
+                data-home-english="Review charge details"
+              >
+                <span style="color: var(--public-text)">✓</span>查询费用明细
+              </li>
+            </ul>
+            <a
+              class="pill pill-w"
+              href="/wallet"
+              style="
+                margin-top: auto;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 999px;
+                background: var(--public-text);
+                color: var(--public-surface);
+                font-weight: 500;
+              "
+              data-home-english="Top up"
+              >去充值</a
+            >
+          </div>
+          <div
+            style="
+              padding: 32px;
+              background: rgba(var(--public-navigation-rgb), 0.92);
+              display: flex;
+              flex-direction: column;
+              gap: 20px;
+            "
+            data-home-content=""
+          >
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span
+                style="font-size: 16px; font-weight: 500"
+                data-home-english="Stay in control"
+                >用量管理</span
+              ><span
+                style="color: var(--public-secondary); font-size: 13px"
+                data-home-english="Review usage and manage project spending."
+                >查看用量，管理项目开支。</span
+              >
+            </div>
+            <div
+              style="
+                font-size: 36px;
+                line-height: 40px;
+                font-weight: 500;
+                letter-spacing: -0.04em;
+              "
+              data-home-english="Custom"
+            >
+              按需设置
+            </div>
+            <ul
+              style="
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                font-size: 13px;
+                color: var(--public-secondary);
+              "
+            >
+              <li
+                style="display: flex; gap: 10px"
+                data-home-english="Set spend limits"
+              >
+                <span style="color: var(--public-text)">✓</span>设置预算上限
+              </li>
+              <li
+                style="display: flex; gap: 10px"
+                data-home-english="View balance history"
+              >
+                <span style="color: var(--public-text)">✓</span>查看余额流水
+              </li>
+              <li
+                style="display: flex; gap: 10px"
+                data-home-english="Review request logs"
+              >
+                <span style="color: var(--public-text)">✓</span>查询请求记录
+              </li>
+            </ul>
+            <a
+              class="pill pill-d"
+              href="/dashboard"
+              style="
+                margin-top: auto;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 999px;
+                border: 1px solid var(--public-border);
+                background: var(--public-raised);
+                color: var(--public-text);
+                font-weight: 500;
+              "
+              data-home-english="Open console"
+              >进入控制台</a
+            >
+          </div>
+        </div>
+
+        <section style="margin-top: 96px">
+          <h2
+            style="
+              margin: 0 0 32px;
+              font-size: 32px;
+              line-height: 38px;
+              font-weight: 500;
+              letter-spacing: -0.04em;
+            "
+            data-home-english="How a request is billed"
+          >
+            一次请求，如何计费
+          </h2>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+              gap: 16px;
+            "
+          >
+            <div
+              style="
+                padding: 24px;
+                border: 1px solid var(--public-border);
+                border-radius: 12px;
+                background: rgba(var(--public-surface-rgb), 0.85);
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+              "
+            >
+              <span
+                style="
+                  font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+                  font-size: 12px;
+                  color: var(--public-muted);
+                "
+                data-home-english="INPUT"
+                >输入</span
+              ><span
+                style="font-size: 16px; font-weight: 500"
+                data-home-english="Tokens you send"
+                >发送给模型的 Token</span
+              ><span
+                style="color: var(--public-secondary)"
+                data-home-english="Charged at the model's input price per 1M tokens."
+                >未命中缓存的输入，按模型每百万 Token 的输入价格计算。</span
+              >
+            </div>
+            <div
+              style="
+                padding: 24px;
+                border: 1px solid var(--public-purple);
+                border-radius: 12px;
+                background: rgba(var(--public-purple-rgb), 0.06);
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+              "
+            >
+              <span
+                style="
+                  font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+                  font-size: 12px;
+                  color: var(--public-purple);
+                "
+                data-home-english="CACHED INPUT"
+                >缓存输入</span
+              ><span
+                style="font-size: 16px; font-weight: 500"
+                data-home-english="Tokens that hit the cache"
+                >命中缓存的 Token</span
+              ><span
+                style="color: var(--public-secondary)"
+                data-home-english="Charged at the lower cached price shown on the Models page."
+                >有效缓存输入，按模型目录中对应的缓存价格计算。</span
+              >
+            </div>
+            <div
+              style="
+                padding: 24px;
+                border: 1px solid var(--public-border);
+                border-radius: 12px;
+                background: rgba(var(--public-surface-rgb), 0.85);
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+              "
+            >
+              <span
+                style="
+                  font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+                  font-size: 12px;
+                  color: var(--public-muted);
+                "
+                data-home-english="OUTPUT"
+                >输出</span
+              ><span
+                style="font-size: 16px; font-weight: 500"
+                data-home-english="Tokens the model returns"
+                >模型返回的 Token</span
+              ><span
+                style="color: var(--public-secondary)"
+                data-home-english="Charged at the model's output price per 1M tokens."
+                >输出按模型每百万 Token 的输出价格计算。</span
+              >
+            </div>
+          </div>
+          <div
+            style="
+              margin-top: 16px;
+              padding: 20px 24px;
+              border: 1px solid var(--public-border);
+              border-radius: 12px;
+              background: var(--public-code);
+              font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+              font-size: 13px;
+              line-height: 24px;
+              color: var(--public-secondary);
+              overflow-x: auto;
+              white-space: nowrap;
+            "
+            data-home-english="Cost = (uncached input × input rate + cached input × cache rate + output × output rate) / 1,000,000 × group multiplier"
+          >
+            费用 =（普通输入 × 输入价 + 缓存输入 × 缓存价 + 输出 × 输出价）/
+            1,000,000 × 用户组倍率
+          </div>
+          <a
+            href="/model-catalog/"
+            style="
+              display: inline-block;
+              margin-top: 20px;
+              color: var(--public-secondary);
+            "
+            data-home-english="See every model's price →"
+            >查看全部模型价格</a
+          >
+          <p
+            data-home-english="Cache creation is billed separately when reported. Published model rates and confirmed usage determine the final charge."
+            class="public-muted"
+          >
+            模型返回缓存写入用量时单独计费，最终费用以模型价格与已确认的用量为准。
+          </p>
+        </section>
+
+        <section
+          style="
+            margin-top: 96px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 48px;
+          "
+        >
+          <h2
+            style="
+              margin: 0;
+              font-size: 32px;
+              line-height: 38px;
+              font-weight: 500;
+              letter-spacing: -0.04em;
+            "
+            data-home-english="Billing questions"
+          >
+            计费常见问题
+          </h2>
+          <div
+            style="
+              grid-column: span 2;
+              border-top: 1px solid var(--public-line);
+            "
+          >
+            <details style="border-bottom: 1px solid var(--public-line)">
+              <summary
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  gap: 16px;
+                  padding: 20px 0;
+                  font-size: 16px;
+                  font-weight: 500;
+                "
+                data-home-english="Where can I view my balance?"
+              >
+                在哪里查看余额？<span
+                  class="chev"
+                  style="font-size: 20px; color: var(--public-muted)"
+                  >+</span
+                >
+              </summary>
+              <p
+                style="
+                  margin: 0 0 20px;
+                  max-width: 640px;
+                  color: var(--public-secondary);
+                "
+                data-home-english="Sign in to view your available balance, reservations and balance history."
+              >
+                登录控制台后，可查看可用余额、冻结金额和余额流水。
+              </p>
+            </details>
+            <details style="border-bottom: 1px solid var(--public-line)">
+              <summary
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  gap: 16px;
+                  padding: 20px 0;
+                  font-size: 16px;
+                  font-weight: 500;
+                "
+                data-home-english="How are unresolved charges handled?"
+              >
+                无法确认的费用如何处理？<span
+                  class="chev"
+                  style="font-size: 20px; color: var(--public-muted)"
+                  >+</span
+                >
+              </summary>
+              <p
+                style="
+                  margin: 0 0 20px;
+                  max-width: 640px;
+                  color: var(--public-secondary);
+                "
+                data-home-english="Confirmed costs are settled at actual usage. Unconfirmed reservations are released after the verification timeout."
+              >
+                有费用凭证时按实际用量结算，超过核对时限仍无法确认费用的请求会解除冻结。
+              </p>
+            </details>
+            <details style="border-bottom: 1px solid var(--public-line)">
+              <summary
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  gap: 16px;
+                  padding: 20px 0;
+                  font-size: 16px;
+                  font-weight: 500;
+                "
+                data-home-english="Am I charged for failed requests?"
+              >
+                失败请求会扣费吗？<span
+                  class="chev"
+                  style="font-size: 20px; color: var(--public-muted)"
+                  >+</span
+                >
+              </summary>
+              <p
+                style="
+                  margin: 0 0 20px;
+                  max-width: 640px;
+                  color: var(--public-secondary);
+                "
+                data-home-english="Charges depend on confirmed usage. Check balance history for the result of each request."
+              >
+                费用按已确认的用量结算，每次请求的冻结、扣费或解冻结果可在余额流水中查看。
+              </p>
+            </details>
+            <details style="border-bottom: 1px solid var(--public-line)">
+              <summary
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  gap: 16px;
+                  padding: 20px 0;
+                  font-size: 16px;
+                  font-weight: 500;
+                "
+                data-home-english="Which payment methods do you accept?"
+              >
+                支持哪些充值方式？<span
+                  class="chev"
+                  style="font-size: 20px; color: var(--public-muted)"
+                  >+</span
+                >
+              </summary>
+              <p
+                style="
+                  margin: 0 0 20px;
+                  max-width: 640px;
+                  color: var(--public-secondary);
+                "
+                data-home-english="Available payment methods and rates are shown on the top-up page."
+              >
+                当前可用的支付方式和汇率，以充值页面的展示为准。
+              </p>
+            </details>
+          </div>
+        </section>
+      </main>
+
+      <footer
+        class="foot"
+        style="
+          position: relative;
+          z-index: 1;
+          border-top: 1px solid var(--public-line-subtle);
+          background: rgba(var(--public-navigation-rgb), 0.8);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+        "
+      >
+        <div
+          style="
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 56px 32px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 40px 32px;
+            font-size: 13px;
+            line-height: 20px;
+          "
+          class="home-responsive-grid"
+        >
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 14px;
+              max-width: 260px;
+            "
+          >
+            <span style="display: flex; align-items: center; gap: 8px"
+              ><svg
+                aria-hidden="true"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="var(--public-text)"
+                viewBox="0 0 96 96"
+              >
+                <circle
+                  cx="48"
+                  cy="48"
+                  r="34"
+                  stroke-width="13"
+                  stroke-linecap="round"
+                  stroke-dasharray="150 64"
+                  transform="rotate(54 48 48)"
+                ></circle>
+                <path
+                  d="M48 48 H88"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                ></path>
+                <circle
+                  cx="48"
+                  cy="48"
+                  r="11"
+                  fill="var(--public-text)"
+                  stroke="none"
+                ></circle></svg
+              ><span
+                style="
+                  font-size: 16px;
+                  font-weight: 600;
+                  letter-spacing: -0.045em;
+                  color: var(--public-text);
+                "
+                >Coca<span
+                  style="font-weight: 500; color: var(--public-secondary)"
+                  >API</span
+                ></span
+              ></span
+            >
+            <span
+              style="color: var(--public-muted)"
+              data-home-english="Official models, one API. Reliable access, fast responses and clear usage pricing."
+              >官方模型，统一接入。稳定快速，按量实惠。</span
+            >
+            <a
+              id="status"
+              href="/status/"
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--public-blue-soft);
+                font-family: &quot;Geist Mono&quot;, ui-monospace, monospace;
+                font-size: 11px;
+                letter-spacing: 0.04em;
+              "
+              data-home-english="SERVICE STATUS"
+              ><span
+                class="ping"
+                style="
+                  width: 7px;
+                  height: 7px;
+                  border-radius: 999px;
+                  background: var(--public-blue);
+                "
+              ></span
+              >服务状态</a
+            >
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span
+              style="
+                color: var(--public-text);
+                font-weight: 500;
+                margin-bottom: 6px;
+              "
+              data-home-english="Product"
+              >产品</span
+            ><a href="/#models" data-home-english="Models">模型</a
+            ><a href="/pricing/" data-home-english="Pricing">价格</a
+            ><a href="/status/" data-home-english="Status">状态</a
+            ><a href="/dashboard" data-home-english="Console">控制台</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span
+              style="
+                color: var(--public-text);
+                font-weight: 500;
+                margin-bottom: 6px;
+              "
+              data-home-english="Developers"
+              >开发者</span
+            ><a href="/#quickstart" data-home-english="Quick start">快速开始</a
+            ><a href="/docs/" data-home-english="API reference">API 文档</a
+            ><a href="/docs/" data-home-english="Examples">代码示例</a
+            ><a href="/docs/" data-home-english="Tool setup guides"
+              >工具接入指南</a
+            >
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span
+              style="
+                color: var(--public-text);
+                font-weight: 500;
+                margin-bottom: 6px;
+              "
+              data-home-english="Support"
+              >支持</span
+            ><a href="/#faq" data-home-english="FAQ">常见问题</a
+            ><a href="/docs/" data-home-english="Support center">帮助中心</a
+            ><a href="/profile" data-home-english="Account settings"
+              >账户设置</a
+            ><a href="/usage-logs" data-home-english="Usage records"
+              >用量记录</a
+            >
+          </div>
+        </div>
+        <div
+          style="
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 56px 32px 32px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--public-muted);
+          "
+        >
+          <span
+            data-home-english="© [YEAR] CocaAPI. Model names are trademarks of their respective owners."
+            >© 2026 CocaAPI。模型名称及商标归其各自所有者所有。</span
+          >
+          <div class="footer-preferences">
+            <div
+              role="group"
+              aria-label="语言"
+              style="
+                display: flex;
+                gap: 2px;
+                padding: 2px;
+                border: 1px solid var(--public-line);
+                border-radius: 999px;
+              "
+            >
+              <button
+                type="button"
+                data-home-language="zh"
+                aria-pressed="true"
+                class="footer-language"
+              >
+                中</button
+              ><button
+                type="button"
+                data-home-language="en"
+                aria-pressed="false"
+                class="footer-language"
+              >
+                EN
+              </button>
+            </div>
+            <button
+              id="home-theme"
+              class="home-control"
+              type="button"
+              aria-label="切换到浅色模式"
+            >
+              <svg
+                class="home-theme-sun"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path
+                  stroke-linecap="round"
+                  d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+                ></path></svg
+              ><svg
+                class="home-theme-moon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <span id="copy-status" role="status" aria-live="polite"></span>
+  </body>
+</html>
