@@ -17,8 +17,6 @@ IMAGE=ghcr.io/nodeloc/new-api:$TAG
 COMPOSE="docker compose -p cocaapi-newapi -f compose.new-api.yaml"
 PORT=$(sed -n 's/^COCAAPI_PORT=//p' .env)
 PORT=${PORT:-14392}
-BACKUPS=${BACKUPS:-/opt/cocaapi-newapi/backups}
-KEEP_BACKUPS=${KEEP_BACKUPS:-14}
 
 echo "==> Pulling $IMAGE"
 docker pull --quiet "$IMAGE"
@@ -31,11 +29,8 @@ if [ "$NEXT" = "$PREVIOUS" ]; then
 fi
 
 echo "==> Backing up the database"
-mkdir -p "$BACKUPS"
-DUMP="$BACKUPS/newapi-$(date -u +%Y%m%dT%H%M%SZ).dump"
-$COMPOSE exec -T postgres pg_dump -U newapi -d newapi --format=custom > "$DUMP"
+DUMP=$(./backup.sh pre-update)
 echo "    $DUMP ($(du -h "$DUMP" | cut -f1))"
-ls -1t "$BACKUPS"/newapi-*.dump | tail -n +"$((KEEP_BACKUPS + 1))" | xargs -r rm -f
 
 switch_to() {
   sed -i "s#^NEW_API_IMAGE=.*#NEW_API_IMAGE=$1#" .env

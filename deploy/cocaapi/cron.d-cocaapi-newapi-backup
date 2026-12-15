@@ -1,0 +1,4 @@
+# Daily CocaAPI database dump. Install as /etc/cron.d/cocaapi-newapi-backup.
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+30 3 * * * root /opt/cocaapi-newapi/deploy/cocaapi/backup.sh daily >> /var/log/cocaapi-newapi-backup.log 2>&1
