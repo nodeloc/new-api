@@ -41,24 +41,14 @@ func SetWebRouter(router *gin.Engine, assets WebAssets, pluginDispatcher gin.Han
 	compress := gzip.Gzip(gzip.DefaultCompression)
 	staticFS := []static.ServeFileSystem{frontendFS}
 	serveSite := func(c *gin.Context) {}
+	var siteFS static.ServeFileSystem
 	if assets.SiteFS != nil {
-		siteFS := common.PageFolder(assets.SiteFS)
+		siteFS = common.PageFolder(assets.SiteFS)
 		staticFS = append(staticFS, siteFS)
 		serveSite = middleware.ServeSiteFiles(siteFS)
-		router.GET("/account/*page", func(c *gin.Context) {
-			section, _, _ := strings.Cut(strings.TrimPrefix(c.Param("page"), "/"), "/")
-			target, ok := legacyAccountPages[section]
-			if !ok {
-				target = "/dashboard"
-			}
-			c.Redirect(http.StatusFound, target)
-		})
-		router.GET("/ui/*page", func(c *gin.Context) {
-			c.Redirect(http.StatusFound, "/dashboard")
-		})
 	}
 
-	router.NoRoute(
+	webHandlers := []gin.HandlerFunc{
 		pluginDispatcher,
 		middleware.RouteTag("web"),
 		func(c *gin.Context) {
@@ -80,5 +70,37 @@ func SetWebRouter(router *gin.Engine, assets WebAssets, pluginDispatcher gin.Han
 			c.Header("Cache-Control", "no-cache")
 			c.Data(http.StatusOK, "text/html; charset=utf-8", assets.IndexPage)
 		},
-	)
+	}
+	router.NoRoute(webHandlers...)
+	if siteFS == nil {
+		return
+	}
+
+	// Each site directory page gets its own route: without one, gin answers
+	// /pricing/ with a trailing-slash redirect to /pricing, because the
+	// /:mode/mj relay routes make /pricing look like a route prefix.
+	err := fs.WalkDir(assets.SiteFS, ".", func(name string, entry fs.DirEntry, err error) error {
+		if err != nil || !entry.IsDir() || name == "." {
+			return err
+		}
+		if siteFS.Exists("/", name) {
+			router.GET("/"+name+"/", webHandlers...)
+			router.HEAD("/"+name+"/", webHandlers...)
+		}
+		return nil
+	})
+	if err != nil {
+		common.SysError(common.LogText("register site pages: %s", err.Error()))
+	}
+	router.GET("/account/*page", func(c *gin.Context) {
+		section, _, _ := strings.Cut(strings.TrimPrefix(c.Param("page"), "/"), "/")
+		target, ok := legacyAccountPages[section]
+		if !ok {
+			target = "/dashboard"
+		}
+		c.Redirect(http.StatusFound, target)
+	})
+	router.GET("/ui/*page", func(c *gin.Context) {
+		c.Redirect(http.StatusFound, "/dashboard")
+	})
 }

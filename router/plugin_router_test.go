@@ -1275,6 +1275,8 @@ func TestWebRouterServesSitePagesBeforeDashboard(t *testing.T) {
 		"pricing/index.html": {Data: []byte("pricing")},
 		"site/home.js":       {Data: []byte("script")},
 	}
+	// The relay router's /:mode/mj routes once made gin redirect /pricing/ to /pricing.
+	outer.GET("/:mode/mj/task/:id/fetch", func(c *gin.Context) { c.Status(http.StatusNoContent) })
 	SetWebRouter(outer, WebAssets{IndexPage: []byte("dashboard"), SiteFS: site}, func(c *gin.Context) { c.Next() })
 
 	pages := []struct {
@@ -1285,7 +1287,7 @@ func TestWebRouterServesSitePagesBeforeDashboard(t *testing.T) {
 		{"/", "home", "no-cache"},
 		{"/pricing/", "pricing", "no-cache"},
 		{"/site/home.js", "script", "public, max-age=86400"},
-		{"/site/", "dashboard", "no-cache"},
+		{"/site", "dashboard", "no-cache"},
 		{"/keys", "dashboard", "no-cache"},
 	}
 	for _, page := range pages {
@@ -1298,7 +1300,7 @@ func TestWebRouterServesSitePagesBeforeDashboard(t *testing.T) {
 	}
 
 	redirects := map[string]string{
-		"/pricing":             "pricing/",
+		"/pricing":             "/pricing/",
 		"/account/keys/abc":    "/keys",
 		"/account/login/":      "/sign-in",
 		"/account/unknown/abc": "/dashboard",
