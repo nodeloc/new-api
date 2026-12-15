@@ -42,6 +42,7 @@ import {
 } from '@/lib/auth-session'
 import { subscribeAuthSessionEvents } from '@/lib/auth-session-sync'
 import { resolveLegacyRoute } from '@/lib/legacy-route'
+import { resolveSitePage } from '@/lib/site-pages'
 import { useAuthStore } from '@/stores/auth-store'
 
 function RootComponent() {
@@ -109,16 +110,30 @@ function RootComponent() {
 
 // 同一页面会话内避免重复检查；刷新后重新校验当前服务实例。
 let setupStatusChecked = false
+// Set by the first navigation, the one that loaded the document.
+let documentLoaded = false
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient
 }>()({
   // 应用初始化与路由解析前统一校验会话
-  beforeLoad: async ({ location }) => {
+  beforeLoad: async ({ location, preload }) => {
     const legacyTarget = resolveLegacyRoute(location.href)
     if (legacyTarget) {
       throw redirect({ href: legacyTarget, replace: true })
     }
+
+    // The server answers site pages with the public site, so a later
+    // navigation to one loads the document. A document loaded at a site page
+    // (no site in front, as in development) keeps the dashboard route.
+    const sitePage = resolveSitePage(location.pathname)
+    if (sitePage && documentLoaded && !preload) {
+      throw redirect({
+        href: `${sitePage}${location.searchStr}${location.hash ? `#${location.hash}` : ''}`,
+        reloadDocument: true,
+      })
+    }
+    if (!preload) documentLoaded = true
 
     const pathname = location?.pathname || ''
     const needsSetupCheck =

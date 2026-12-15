@@ -27,6 +27,10 @@ const PRESERVED_LOCAL_STORAGE_KEYS = new Set([
   'uid',
   'aff',
   'oauth:binding:result',
+  // Preferences of the public CocaAPI site served on the same origin.
+  'cocaapi-website-language',
+  'cocaapi-website-theme',
+  'cocaapi.locale',
 ])
 
 export function initializeFrontendCache(): void {
