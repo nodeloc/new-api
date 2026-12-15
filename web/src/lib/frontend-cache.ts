@@ -27,6 +27,8 @@ const PRESERVED_LOCAL_STORAGE_KEYS = new Set([
   'uid',
   'aff',
   'oauth:binding:result',
+  // Interface language, shared with the public CocaAPI site.
+  'i18nextLng',
   // Preferences of the public CocaAPI site served on the same origin.
   'cocaapi-website-language',
   'cocaapi-website-theme',

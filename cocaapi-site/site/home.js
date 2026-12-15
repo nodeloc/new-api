@@ -169,6 +169,11 @@
           : "";
   }
 
+  function siteLanguage(value) {
+    if (!value) return "";
+    return value.toLowerCase().startsWith("zh") ? "zh" : "en";
+  }
+
   function setLanguage(value) {
     language = value === "en" ? "en" : "zh";
     root.lang = language === "zh" ? "zh-CN" : "en";
@@ -198,6 +203,12 @@
     try {
       localStorage.setItem("cocaapi-website-language", language);
       localStorage.setItem("cocaapi.locale", language);
+      // The console (i18next) keeps its language in i18nextLng and offers
+      // more languages than this site; change it only when it would show
+      // the other of Chinese and English.
+      const consoleLanguage = localStorage.getItem("i18nextLng");
+      if (siteLanguage(consoleLanguage) !== language)
+        localStorage.setItem("i18nextLng", language === "zh" ? "zhCN" : "en");
     } catch {}
     try {
       document.cookie =
@@ -501,10 +512,9 @@
     renderCopyStatus();
     if (navigation) updateMenu(navigation.dataset.open === "true");
   });
-  try {
-    language =
-      localStorage.getItem("cocaapi-website-language") === "en" ? "en" : "zh";
-  } catch {}
+  // The language the console shows wins, then one chosen on this site
+  // earlier, then the browser's, as the console's own detection does.
+  language = siteLanguage(navigator.language) || "zh";
   try {
     const saved = document.cookie
       .split(";")
@@ -512,6 +522,12 @@
       .find((part) => part.startsWith("coca_locale="))
       ?.split("=")[1];
     if (saved === "zh" || saved === "en") language = saved;
+  } catch {}
+  try {
+    language =
+      siteLanguage(localStorage.getItem("i18nextLng")) ||
+      siteLanguage(localStorage.getItem("cocaapi-website-language")) ||
+      language;
   } catch {}
   setLanguage(language);
   languageOptions.forEach((button) =>
