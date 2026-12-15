@@ -1,0 +1,36 @@
+services:
+  new-api:
+    image: ${NEW_API_IMAGE:?Set NEW_API_IMAGE}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${COCAAPI_PORT:-14392}:3000"
+    environment:
+      TZ: Asia/Singapore
+      SQL_DSN: postgresql://newapi:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/newapi?sslmode=disable
+      SESSION_SECRET: ${NEW_API_SESSION_SECRET:?Set NEW_API_SESSION_SECRET}
+      TRUSTED_PROXIES: 172.16.0.0/12
+      SESSION_COOKIE_SECURE: "true"
+      SESSION_COOKIE_TRUSTED_URL: https://cocaapi.com
+    volumes:
+      - new-api-data:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Singapore
+      POSTGRES_USER: newapi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: newapi
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U newapi -d newapi"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  new-api-data:
+  postgres-data:
